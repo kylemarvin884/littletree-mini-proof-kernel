@@ -1,0 +1,4 @@
+; The right branch returns Unit while the left branch returns p.
+(theorem bad (-> (or p q) p)
+  (lam h (or p q)
+    (case h x x y (tt))))

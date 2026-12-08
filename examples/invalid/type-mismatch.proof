@@ -1,0 +1,3 @@
+; A lambda annotated with p is checked against the atom p: mismatch.
+(theorem bad p
+  (lam x p x))

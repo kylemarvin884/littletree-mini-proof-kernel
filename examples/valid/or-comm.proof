@@ -1,0 +1,7 @@
+; Disjunction commutes: case on the input and inject into the other side.
+(atom p)
+(atom q)
+
+(theorem or-comm (-> (or p q) (or q p))
+  (lam h (or p q)
+    (case h x (inr x) y (inl y))))

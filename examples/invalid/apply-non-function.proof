@@ -1,0 +1,3 @@
+; tt : Unit, so it cannot be applied to anything.
+(theorem bad p
+  (app (tt) (tt)))

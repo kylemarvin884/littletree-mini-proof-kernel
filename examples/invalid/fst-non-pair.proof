@@ -1,0 +1,4 @@
+; fst needs a conjunction; x is just the atom p.
+(theorem bad (-> p p)
+  (lam x p
+    (fst x)))

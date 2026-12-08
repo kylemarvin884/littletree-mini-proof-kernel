@@ -1,0 +1,42 @@
+{
+  "name": "mini-proof-kernel",
+  "version": "1.0.0",
+  "description": "A tiny, offline proof checker for intuitionistic propositional proofs written as S-expressions.",
+  "license": "MIT",
+  "author": "mini-proof-kernel contributors",
+  "private": false,
+  "type": "commonjs",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "bin": {
+    "mini-proof": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "proof-checker",
+    "curry-howard",
+    "lambda-calculus",
+    "propositional-logic",
+    "type-checker",
+    "devtool"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/test/kernel.test.js dist/test/cli.test.js",
+    "proof:valid": "node dist/src/cli.js examples/valid/and-comm.proof",
+    "proof:invalid": "node dist/src/cli.js examples/invalid/fst-non-pair.proof"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "typescript": "5.7.2"
+  }
+}

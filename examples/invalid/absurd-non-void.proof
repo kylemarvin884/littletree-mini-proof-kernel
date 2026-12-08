@@ -1,0 +1,3 @@
+; Ex falso needs a Void premise; tt has type Unit.
+(theorem bad p
+  (absurd (tt)))

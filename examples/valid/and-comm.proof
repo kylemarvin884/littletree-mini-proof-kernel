@@ -1,0 +1,9 @@
+; Conjunction commutes: swap the two components of the pair.
+(atom p)
+(atom q)
+
+(theorem and-comm (-> (and p q) (and q p))
+  (lam h (and p q)
+    (pair (snd h) (fst h))))
+
+(check and-comm)

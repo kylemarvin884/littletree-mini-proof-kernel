@@ -1,0 +1,6 @@
+; The second declaration reuses an already defined name.
+(theorem same (-> p p)
+  (lam x p x))
+
+(theorem same (-> p p)
+  (lam x p x))

@@ -1,0 +1,9 @@
+; Uncurry: turn a curried function into a function on a pair.
+(atom p)
+(atom q)
+(atom r)
+
+(theorem uncurry (-> (-> p (-> q r)) (-> (and p q) r))
+  (lam f (-> p (-> q r))
+    (lam pq (and p q)
+      (app (app f (fst pq)) (snd pq)))))

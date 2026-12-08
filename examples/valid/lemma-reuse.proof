@@ -1,0 +1,11 @@
+; A checked theorem becomes a lemma that later proofs may reuse.
+(atom p)
+
+(theorem identity (-> p p)
+  (lam x p x))
+
+(theorem applied-twice (-> p p)
+  (lam y p
+    (app identity y)))
+
+(check applied-twice)

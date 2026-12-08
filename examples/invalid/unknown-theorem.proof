@@ -1,0 +1,2 @@
+; No theorem named `missing` was ever accepted.
+(check missing)

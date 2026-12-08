@@ -1,0 +1,5 @@
+; Double negation introduction: p implies ((p -> Void) -> Void).
+(theorem double-neg-intro (-> p (-> (-> p Void) Void))
+  (lam x p
+    (lam k (-> p Void)
+      (app k x))))

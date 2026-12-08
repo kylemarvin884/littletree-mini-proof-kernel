@@ -1,0 +1,2 @@
+; `missing` is neither bound nor a checked theorem.
+(theorem bad p missing)

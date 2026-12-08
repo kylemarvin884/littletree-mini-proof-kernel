@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.littletree/
+.tmp*
+!.env.example
+out/
+output/
+artifacts/
+.pytest_cache/
+__pycache__/
+*.egg-info/

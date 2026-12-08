@@ -1,0 +1,151 @@
+{
+  "id": "p-mxeh7g7x-aa1b6c",
+  "slug": "mini-proof-kernel",
+  "title": "Mini Proof Kernel：可离线校验的极小证明内核",
+  "status": "planned",
+  "created_at": "2026-12-08T09:07:34.750Z",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "bot_version": "1.0.0",
+  "trend": {
+    "key": "c-a0ca5704e1",
+    "title": "Zeit AI (YC S24) is hiring a product engineer (London)",
+    "score": 0.7763,
+    "sources": [
+      "hackernews"
+    ],
+    "reasons": [
+      "高权重来源",
+      "榜单第 1 位",
+      "24 小时内更新",
+      "可工程化关键词: ai"
+    ],
+    "scoreBreakdown": {
+      "source": 0.938,
+      "rank": 1,
+      "freshness": 1,
+      "diversity": 0,
+      "buildable": 0.2,
+      "junkPenalty": 0
+    },
+    "memberCount": 1,
+    "evidence": [
+      {
+        "source": "newsnow",
+        "sourceId": "hackernews",
+        "title": "Zeit AI (YC S24) is hiring a product engineer (London)",
+        "url": "https://news.ycombinator.com/item?id=50805124",
+        "rank": 1
+      }
+    ],
+    "items": [
+      {
+        "source": "newsnow",
+        "sourceId": "hackernews",
+        "title": "Zeit AI (YC S24) is hiring a product engineer (London)",
+        "url": "https://news.ycombinator.com/item?id=50805124",
+        "rank": 1,
+        "fetchedAt": "2026-12-08T09:07:12.855Z",
+        "meta": {
+          "updatedTime": 1796719969867,
+          "status": "cache",
+          "sourceName": "hackernews"
+        },
+        "clusterKey": "c-a0ca5704e1",
+        "score": 0.7763
+      }
+    ]
+  },
+  "plan": {
+    "slug": "mini-proof-kernel",
+    "title": "Mini Proof Kernel：可离线校验的极小证明内核",
+    "summary": "一个零运行时依赖的 TypeScript 证明检查器：用 S-表达式写命题逻辑证明，通过单调 STLC 的 Curry–Howard 对应做双向类型检查，CLI 输出带行列号的稳定错误码，并支持 --json 供脚本与 CI 使用。",
+    "why_now": "本轮选中的趋势是一条招聘帖（Zeit AI 招 product engineer，London），不含可验证的技术内容，且最近项目已覆盖同一主题，因此改选候选 2：HN 上出现《Building a theorem prover in pure TypeScript Types and proving Riemann with it》，同期还有关于 Alpöge 声称证明 ABC、Vojta 等猜想的帖子与《Beyond the Theorem Economy》，说明“证明能否被机器校验”正被讨论。本项目不验证任何数学声明，只提供一个小到可审计的检查内核，让命题逻辑证明能在本地被机械接受或拒绝。",
+    "problem": "现有交互式定理证明器学习成本高、体积大，缺少一个能在一晚读完、离线运行、错误定位精确的参考实现；博客和帖子里的证明多为自然语言，无法机械校验。",
+    "audience": "逻辑学与程序语言课程的学生/助教、想理解 proof kernel 原理的工程师，以及需要把证明检查接入 CI 的开发者。",
+    "value": "把“这段命题逻辑证明有没有漏洞”变成一条本地命令：接受则退出码 0，拒绝则给出 file:line:col 与稳定错误码。成功信号是 6 个合法证明被接受、8 个非法证明被精确拒绝，且干净检出后一条命令跑通全部测试。",
+    "project_type": "devtool",
+    "language": "TypeScript",
+    "stack": [
+      "Node.js 20+",
+      "TypeScript (tsc)",
+      "node:test",
+      "GitHub Actions"
+    ],
+    "evidence": [
+      {
+        "claim": "选中的趋势是一条招聘帖，标题为 Zeit AI (YC S24) is hiring a product engineer (London)，不含可工程化的技术内容。",
+        "source_title": "Zeit AI (YC S24) is hiring a product engineer (London)",
+        "source_url": "https://news.ycombinator.com/item?id=50805124"
+      },
+      {
+        "claim": "HN 上出现用纯 TypeScript 类型系统实现定理证明器的帖子，说明“用 TypeScript 写证明检查器”是当前受关注的做法。",
+        "source_title": "Building a theorem prover in pure TypeScript Types and proving Riemann with it",
+        "source_url": "https://news.ycombinator.com/item?id=50802686"
+      },
+      {
+        "claim": "同期 HN 出现关于 Alpöge 声称证明 ABC、Vojta 等数论猜想的帖子，围绕证明可信度的讨论正在发生；本项目不对这些声明作任何判断。",
+        "source_title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
+        "source_url": "https://news.ycombinator.com/item?id=50802204"
+      },
+      {
+        "claim": "同期 HN 出现《Beyond the Theorem Economy》，定理与证明相关话题在同一时间窗口内集中出现。",
+        "source_title": "Beyond the Theorem Economy",
+        "source_url": "https://news.ycombinator.com/item?id=50802424"
+      }
+    ],
+    "scope": {
+      "in": [
+        "带行列号与注释支持的 S-表达式读取器，含嵌套深度上限",
+        "类型：(-> A B)、(and A B)、(or A B)、Unit、Void、(atom p)",
+        "项：变量、lam、app、pair、fst、snd、inl、inr、case、tt、absurd",
+        "顶层 atom/theorem/check 指令，已校验 theorem 可作为引理复用",
+        "双向类型检查与 10 个稳定错误码",
+        "CLI：文本诊断、--json、--max-depth、退出码 0/1/2",
+        "6 个合法样例、8 个非法样例、单元测试、CI、README、MIT LICENSE"
+      ],
+      "out": [
+        "依赖类型、宇宙、多态、递归/归纳、归一化与转换检查",
+        "策略语言、交互式证明模式、编辑器插件、Web UI",
+        "自动定理证明、SMT 求解、验证任何公开数学声明",
+        "新闻抓取、摘要或聚合功能",
+        "网络请求、数据库、遥测、任何付费服务"
+      ]
+    },
+    "features": [
+      "S-表达式证明脚本解析，错误带精确行列号",
+      "单调 STLC 双向类型检查内核，覆盖 →、∧、∨、⊤、⊥ 的引入与消去（Curry–Howard 对应）",
+      "theorem 声明与引理复用，check 指令逐条校验",
+      "CLI 文本/JSON 双输出与稳定错误码，可直接接入 CI",
+      "examples/ 提供可运行的正确证明与故意错误的证明对照集"
+    ],
+    "success_criteria": [
+      "干净检出后 npm ci && npm run build && npm test 全部通过，运行期无网络依赖与密钥。",
+      "6 个合法证明（and-comm、curry、uncurry、or-comm、distribution、double-neg-intro）全部被接受，退出码 0。",
+      "8 个非法证明全部被拒绝，退出码 1，且错误码与预期一致（类型不匹配、未绑定变量、对非函数应用、分支类型不一致、重复定理名、absurd 用于非 Void、未知 theorem、fst 用于非 pair）。",
+      "诊断包含 file:line:column；同一输入两次运行的文本与 JSON 输出逐字节一致。",
+      "--json 输出可被 JSON.parse，结构为 {ok, diagnostics:[{code,message,file,line,column}]}。",
+      "嵌套深度超过 --max-depth 的输入返回 E_DEPTH_LIMIT 而非栈溢出。"
+    ],
+    "site": {
+      "needed": false,
+      "kind": "none",
+      "notes": "纯 CLI/库项目，README 与 examples 足以说明用法；不托管站点，避免引入与内核无关的构建链。"
+    },
+    "risks": [
+      "范围蔓延到依赖类型或归纳，导致 90 分钟内无法完成：类型系统固定为单调 STLC，并在 README 明示非目标。",
+      "被误读为能验证真实数学证明：README 与 --help 明确只检查本格式的命题逻辑证明，不涉及任何公开数学声明。",
+      "检查器误接受非法证明：非法样例覆盖每条规则，并断言错误码而不只断言退出码。",
+      "错误定位质量不足：读取器从第一版就携带区间，测试断言具体行列。",
+      "样例过多导致超时：优先保留 and-comm、curry、distribution 与全部非法样例，or-comm 可裁剪。"
+    ],
+    "review_focus": [
+      "内核可靠性：是否存在被错误接受的非法证明（soundness），特别是 case 分支类型、absurd 前提与引理复用的类型绑定。",
+      "错误码与诊断位置是否稳定、可测试，而不是依赖自由文本。",
+      "是否严格遵守“不验证任何公开数学声明”的边界，README 是否存在过度承诺。",
+      "是否真正零运行时依赖、离线可跑，CI 与快速开始命令是否与仓库实际脚本一致。"
+    ],
+    "license": "MIT",
+    "planned_at": "2026-12-08T09:11:52.731Z",
+    "readme_excerpt": "# Mini Proof Kernel\n\n**A tiny, offline proof checker that decides whether a propositional-logic proof written as S-expressions is valid.**\n\n`mini-proof` reads a proof script, type-checks every theorem with a bidirectional\nkernel built on the Curry–Howard correspondence for the monotone simply typed\nlambda calculus, and reports the first-class result as a stable error code with\n`file:line:column`. It has **zero runtime dependencies** and needs no network\naccess, so it runs the same on a laptop, in a container, or in CI.\n\n```console\n$ mini-proof examples/valid/and-comm.proof\nok: proof script verified\n\n$ mini-proof examples/invalid/fst-non-pair.proof\nexamples/invalid/fst-non-pair.proof:4:5: E_EXPECTED_PAIR: fst requires a conjunction, but the argument has type p\n```\n\n## Why it exists\n\nProof assistants are powerful but large, and most proofs published in blog posts\nor forum threads are natural language that no machine can check. This project is\nthe opposite extreme: a kernel small enough to read in one sitting that answers a\nsingle question mechanically — *does this proof script follow the rules?*\n\nIt is a teaching reference for logic and programming-languages courses, a\nreadable model of how Curry–Howard type checking works, and a small CI gate for\nproof scripts. It deliberately does **not** verify any public mathematical claim;\nit only accepts or rejects proofs written in the format documented below.\n\n## Features\n\n- S-expression reader with 1-based line/column positions, `;` comments and a\n  configurable nesting limit that fails with `E_DEPTH_LIMIT` instead of\n  overflowing the stack.\n- Types: `(-> A B)`, `(and A B)`, `(or A B)`, `Unit`, `Void`, `(atom p)`.\n- Terms: variables, `lam`, `app`, `pair`, `fst`, `snd`, `inl`, `inr`, `case`,\n  `tt`, `absurd`.\n- Top-level `(atom p)`, `(theorem name type proof)` and `(check name)` forms.\n  Checked theorems become reusable lemmas; a theorem whose proof fails is never\n  registered.\n- Bidirectional type checking with ten stable error codes.\n- CLI with human-readable diagnostics, `--json` for scripts and CI, and\n  `--max-depth` for hostile input.\n- Six+ valid proofs and eight deliberately broken proofs with asserted codes and\n  positions.\n\n## Install\n\nRequirements: Node.js 20 or newer (tested on 24), npm. From a checkout of this\nrepository:\n\n```console\nnpm ci\nnpm run build\n```\n\nThere are no runtime dependencies. `typescript` and `@types/node` are the only\ndevelopment dependencies, pinned exactly in `package-lock.json`.\n\n## Quickstart\n\n```console\n$ npm run build\n$ node dist/src/cli.js examples/valid/and-comm.proof\nok: proof script verified\n\n$ node dist/src/cli.js examples/valid/distribution.proof --json\n{\n  \"ok\": true,\n  \"diagnostics\": []\n}\n\n$ node dist/src/cli.js examples/invalid/branch-mismatch.proof; echo \"exit=$?\"\nexamples/invalid/branch-mismatch.proof:4:5: E_BRANCH_MISMATCH: case right branch does not have the expected type p: expected p but found Unit\nexit=1\n```\n\nEvery fixture is listed in [examples/](examples/). Run the whole suite with:\n\n```console\nnpm test\n```\n\n`npm test` builds first and then runs the `node:test` suite against the compiled\noutput, including the CLI tests that spawn the built binary.\n\n## Usage\n\n```\nmini-proof <file> [--json] [--max-depth <n>]\n```\n\n| Option | Meaning |\n| --- | --- |\n| `--json` | Print exactly `{\"ok\": boolean, \"diagnostics\": [...]}` on stdout. |\n| `--max-depth <n>` | Maximum S-expression nesting depth, `1`–`4096` (default `128`). |\n| `-h`, `--help` | Print usage and exit 0. |\n\nExit codes:\n\n| Code | Meaning |\n| --- | --- |\n| `0` | Every theorem and check in the file was accepted. |\n| `1` | At least one diagnostic was reported; stdout carries the diagnostics. |\n| `2` | Usage or I/O problem (missing file, unknown option, invalid depth); stderr explains it. |\n\nDiagnostics are written to stdout as one line per problem:\n\n```\nfile:line:column: CODE: message\n```\n\nThey are emitted in source order, and the same input always produces the same\nbytes on stdout and stderr. With `--json`, `diagnostics[].file` echoes the path\nexactly as it was passed on the command line, so avoid absolute paths when\ncommitting CI output.\n\nAn empty file or a file containing only comments is accepted with no\ndiagnostics.\n\n## Language reference\n\nA proof script is a sequence of top-level S-expressions. Whitespace separates\ntokens, `;` starts a comment that runs to the end of the line, and parentheses\ngroup. Identifiers match `[A-Za-z_][A-Za-z0-9_'-]*`; the words `Unit`, `Void`,\n`->`, `atom`, `and`, `or`, `theorem`, `check`, `lam`, `app`, `pair`, `fst`,\n`snd`, `inl`, `inr`, `case`, `tt` and `absurd` are reserved.\n\n### Directives\n\n```lisp\n(atom p)                                ; optional, documents a proposition\n(theorem identity (-> p p)              ; name, type, proof\n  (lam x p x))\n(check identity)                        ; re-check an accepted theorem\n```\n\n- `(atom p)` is optional documentation: atoms are implicit in type syntax.\n  Declaring the same atom twice is allowed.\n- `(theorem name type proof)` checks `proof` against `type`. On success the name\n  becomes a lemma usable as a constant in later proofs and in `check`.\n- `(check name)` re-runs the kernel on a stored theorem. It fails with\n  `E_UNKNOWN_THEOREM` when no theorem of that name has been accepted.\n- Duplicate theorem names fail with `E_DUPLICATE_THEOREM`; the duplicate proof\n  is not checked and the original binding is kept.\n\n### Types\n\n| Syntax | Reading |\n| --- | --- |\n| `p` or `(atom p)` | atomic proposition `p` |\n| `Unit` | truth (⊤) |\n| `Void` | falsity (⊥) |\n| `(-> A B)` | implication; `A` implies `B` |\n| `(and A B)` | conjunction |\n| `(or A B)` | disjunction |\n\nTypes are structural and monomorphic; there is no subtyping and no type\nvariable binding. All parentheses for `->`, `and` and `or` are required.\n\n### Terms and typing rules\n\n| Term | Checks against | Meaning (Curry–Howard) |\n| --- | --- | --- |\n| `x` | its binder's type, or a lemma's type | assumption / lemma |\n| `(lam x"
+  }
+}

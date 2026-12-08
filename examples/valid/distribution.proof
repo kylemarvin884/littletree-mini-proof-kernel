@@ -1,0 +1,8 @@
+; (p and (q or r)) implies ((p and q) or (p and r)).
+(atom p)
+(atom q)
+(atom r)
+
+(theorem distribution (-> (and p (or q r)) (or (and p q) (and p r)))
+  (lam h (and p (or q r))
+    (case (snd h) l (inl (pair (fst h) l)) rr (inr (pair (fst h) rr)))))

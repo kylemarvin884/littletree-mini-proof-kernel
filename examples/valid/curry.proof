@@ -1,0 +1,10 @@
+; Curry: turn a function on a pair into a curried function.
+(atom p)
+(atom q)
+(atom r)
+
+(theorem curry (-> (-> (and p q) r) (-> p (-> q r)))
+  (lam f (-> (and p q) r)
+    (lam a p
+      (lam b q
+        (app f (pair a b))))))

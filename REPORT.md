@@ -4,7 +4,7 @@
 
 - 项目 ID：`p-mxeh7g7x-aa1b6c`
 - 状态：**已发布**
-- 生成时间：2026-12-08 10:14:05 UTC
+- 生成时间：2026-12-08 10:14:22 UTC
 - 模型：`opencode-go/deepseek-v4.1-flash`（全程锁定，无其他模型）
 - 项目类型：devtool / TypeScript
 - 本地目录：`projects/2026-12-08-mini-proof-kernel`
@@ -148,8 +148,8 @@ examples/invalid/fst-non-pair.proof:4:5: E_EXPECTED_PAIR: fst requires a conjunc
 
 ## 发布信息
 
-- GitHub 仓库：—
-- Release：—
+- GitHub 仓库：https://github.com/kylemarvin884/littletree-mini-proof-kernel
+- Release：https://github.com/kylemarvin884/littletree-mini-proof-kernel/releases/tag/v1.0.0
 - GitHub Pages：—
 - Cloudflare Pages：—
 - 版本：`v1.0.0`
